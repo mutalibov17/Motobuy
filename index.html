@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOTO LEGEND — Premium Motorcycle Shop | Numonov Mirodil</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PROFESSIONAL LOADING SCREEN -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-ring"></div>
+            <h1 class="loader-logo">MOTO <span>LEGEND</span></h1>
+            <p class="loader-sub">TEZLIK — BU SAN'AT</p>
+        </div>
+    </div>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-motorcycle"></i> MOTO <span>LEGEND</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" class="active">Bosh sahifa</a>
+                <a href="#catalog">Mototsikllar</a>
+                <a href="#catalog" onclick="quickFilterCategory('Sport')">Sport mototsikllar</a>
+                <a href="#premium-section">Premium Collection</a>
+                <a href="#accessories">Aksessuarlar</a>
+                <a href="#about">Biz haqimizda</a>
+                <a href="#contact">Aloqa</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn" onclick="openCompareModal()" title="Solishtirish">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                    <span class="badge" id="compareCount">0</span>
+                </button>
+                <button class="icon-btn" onclick="openCartModal()" title="Savatcha">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="btn-auth" id="authBtn" onclick="openAuthModal()">
+                    <i class="fa-regular fa-user"></i> <span>Kirish</span>
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge glass">YARATUVCHI: NUMONOV MIRODIL</div>
+            <h1 class="hero-title">MOTO <span>LEGEND</span></h1>
+            <h2 class="hero-slogan">"TEZLIK — BU SAN'AT!"</h2>
+            <p class="hero-desc">
+                Dunyoning eng mashhur va eksklyuziv superbike, sport, cruiser hamda elektr mototsikllari bir makonda. Adrenalin va hashamat uyg'unligini his eting.
+            </p>
+            <div class="hero-buttons">
+                <a href="#catalog" class="btn btn-primary">
+                    <i class="fa-solid fa-gauge-high"></i> Mototsikllarni ko‘rish
+                </a>
+                <a href="#test-drive" class="btn btn-glass">
+                    <i class="fa-solid fa-key"></i> Batafsil / Test Drive
+                </a>
+            </div>
+            
+            <div class="hero-stats glass">
+                <div class="stat-item">
+                    <h3>54+</h3>
+                    <p>Eksklyuziv Modellar</p>
+                </div>
+                <div class="stat-item">
+                    <h3>12</h3>
+                    <p>Top Jahon Brendlari</p>
+                </div>
+                <div class="stat-item">
+                    <h3>350+ km/h</h3>
+                    <p>Maksimal Tezlik</p>
+                </div>
+                <div class="stat-item">
+                    <h3>24/7</h3>
+                    <p>VIP Servis</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POPULAR BRANDS -->
+    <section class="brands-section">
+        <div class="container">
+            <div class="brands-grid" id="brandsGrid">
+                <!-- JS orqali brendlar yuklanadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL CATEGORIES -->
+    <section id="categories" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-tag">YO'NALISHLAR</span>
+                <h2>MAXSUS <span>KATEGORIYALAR</span></h2>
+                <p>O'z uslubingiz va xarakteringizga mos keladigan mototsikl turini tanlang</p>
+            </div>
+            <div class="categories-grid" id="categoriesGrid">
+                <!-- 10 ta kategoriya JS orqali generatsiya qilinadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN MOTORCYCLE CATALOG & FILTERS -->
+    <section id="catalog" class="section dark-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-tag">AVTOSALON KATALOGI</span>
+                <h2>MOTOTSIKLLAR <span>KATALOGI</span></h2>
+                <p>54 ta original va sertifikatlangan jahon darajasidagi mototsikllar</p>
+            </div>
+
+            <!-- SEARCH & FILTER PANEL -->
+            <div class="filter-panel glass">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchInput" placeholder="Model yoki brend nomini yozing (masalan: Ducati, H2R, BMW)...">
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="brandFilter">
+                        <option value="all">Barcha brendlar</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="all">Barcha kategoriyalar</option>
+                    </select>
+
+                    <select id="engineFilter">
+                        <option value="all">Dvigatel hajmi (cc)</option>
+                        <option value="0-500">500 cc gacha (yoki Elektr)</option>
+                        <option value="501-900">501 - 900 cc</option>
+                        <option value="901-1200">901 - 1200 cc</option>
+                        <option value="1201-9999">1200 cc dan yuqori</option>
+                    </select>
+
+                    <select id="yearFilter">
+                        <option value="all">Barcha yillar</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+
+                    <select id="priceFilter">
+                        <option value="all">Narx oralig'i</option>
+                        <option value="0-15000">$15,000 gacha</option>
+                        <option value="15001-25000">$15,000 - $25,000</option>
+                        <option value="25001-40000">$25,000 - $40,000</option>
+                        <option value="40001-999999">$40,000 dan yuqori</option>
+                    </select>
+
+                    <select id="sortFilter">
+                        <option value="popular">Saralash: Eng mashhur</option>
+                        <option value="newest">Eng yangi</option>
+                        <option value="price-asc">Eng arzon</option>
+                        <option value="price-desc">Eng qimmat</option>
+                    </select>
+
+                    <button class="btn btn-outline" onclick="resetFilters()">
+                        <i class="fa-solid fa-rotate-right"></i> Tozalash
+                    </button>
+                </div>
+            </div>
+
+            <div class="catalog-info">
+                <p>Topildi: <strong id="resultCount">54</strong> ta mototsikl</p>
+                <button class="btn-text" onclick="openCompareModal()">
+                    <i class="fa-solid fa-scale-balanced"></i> Tanlanganlarni solishtirish (<span id="compareTextCount">0</span>/3)
+                </button>
+            </div>
+
+            <!-- MOTORCYCLES GRID -->
+            <div class="moto-grid" id="motoGrid">
+                <!-- JS orqali 54 ta mototsikl yuklanadi -->
+            </div>
+
+            <div class="pagination" id="pagination">
+                <!-- Sahifalash tugmalari -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL SHOWCASE TABS (Bestsellers, New, Discount, Premium Collection) -->
+    <section id="premium-section" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-tag">TANLANGAN TO'PLAMLAR</span>
+                <h2>EKSKLYUZIV <span>KOLLEKSIYALAR</span></h2>
+            </div>
+
+            <div class="showcase-tabs">
+                <button class="tab-btn active" onclick="switchShowcase('premium', this)">Premium Collection</button>
+                <button class="tab-btn" onclick="switchShowcase('bestseller', this)">Eng ko‘p sotilganlar</button>
+                <button class="tab-btn" onclick="switchShowcase('new', this)">Yangi kelgan modellar</button>
+                <button class="tab-btn" onclick="switchShowcase('discount', this)">Chegirmadagi mototsikllar</button>
+            </div>
+
+            <div class="moto-grid" id="showcaseGrid">
+                <!-- Tanlangan tab bo'yicha kartalar -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCESSORIES SHOP -->
+    <section id="accessories" class="section dark-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-tag">EKIPROVKA VA EHTIYOT QISMLAR</span>
+                <h2>MOTOTSIKL <span>AKSESSUARLARI</span></h2>
+                <p>Xavfsizlik va maksimal qulaylik uchun original brend aksessuarlari</p>
+            </div>
+
+            <div class="acc-filters" id="accFilters">
+                <button class="acc-tab active" onclick="filterAccessories('all', this)">Barchasi</button>
+                <button class="acc-tab" onclick="filterAccessories('Moto shlemlar', this)">Moto shlemlar</button>
+                <button class="acc-tab" onclick="filterAccessories('Moto qo‘lqoplar', this)">Qo‘lqoplar</button>
+                <button class="acc-tab" onclick="filterAccessories('Moto kurtkalar', this)">Kurtkalar</button>
+                <button class="acc-tab" onclick="filterAccessories('Moto etiklar', this)">Etiklar</button>
+                <button class="acc-tab" onclick="filterAccessories('Himoya vositalari', this)">Himoya vositalari</button>
+                <button class="acc-tab" onclick="filterAccessories('Ko‘zoynaklar', this)">Ko‘zoynaklar</button>
+                <button class="acc-tab" onclick="filterAccessories('Moto sumkalar', this)">Sumkalar</button>
+                <button class="acc-tab" onclick="filterAccessories('Telefon ushlagichlari', this)">Telefon ushlagichlar</button>
+                <button class="acc-tab" onclick="filterAccessories('Moto ehtiyot qismlari', this)">Ehtiyot qismlar</button>
+            </div>
+
+            <div class="acc-grid" id="accGrid">
+                <!-- JS orqali aksessuarlar yuklanadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TECHNICAL SERVICE & TEST DRIVE -->
+    <section id="test-drive" class="section">
+        <div class="container">
+            <div class="dual-grid">
+                <!-- TECHNICAL SERVICE -->
+                <div class="service-box glass">
+                    <span class="sub-tag">MOTO LEGEND GARAGE</span>
+                    <h3>TEXNIK XIZMAT <span>KO‘RSATISH</span></h3>
+                    <p>Bizning sertifikatlangan ustaxonamizda mototsiklingizga zavod standartlari asosida xizmat ko'rsatiladi.</p>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-wrench"></i> Kompyuter diagnostikasi va ECU tyuning</li>
+                        <li><i class="fa-solid fa-oil-can"></i> Motul 300V va original moylarni almashtirish</li>
+                        <li><i class="fa-solid fa-gear"></i> Dvigatel va transmissiya kapital ta'miri</li>
+                        <li><i class="fa-solid fa-shield-halved"></i> Keramik himoya va detailing xizmati</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openServiceModal()">Servisga yozilish</button>
+                </div>
+
+                <!-- TEST DRIVE FORM -->
+                <div class="testdrive-box glass">
+                    <span class="sub-tag">ADRENALINNI SINAB KO'RING</span>
+                    <h3>TEST DRIVE — <span>SINOV HAYDOVI</span></h3>
+                    <form id="testDriveForm">
+                        <div class="form-group">
+                            <input type="text" id="tdName" required placeholder="Ism va familiyangiz">
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="tdPhone" required placeholder="Telefon raqamingiz (+998...)">
+                        </div>
+                        <div class="form-group">
+                            <select id="tdMoto" required>
+                                <option value="">Mototsikl modelini tanlang...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="date" id="tdDate" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fa-solid fa-flag-checkered"></i> Ariza yuborish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT US -->
+    <section id="about" class="section dark-alt">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=80" alt="Moto Legend Showroom">
+                    <div class="exp-badge glass">
+                        <h4>10+ YIL</h4>
+                        <span>Premium Tajriba</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <span class="sub-tag">BIZ HAQIMIZDA</span>
+                    <h2>MOTO LEGEND — <span>TEZLIK IMPERIYASI</span></h2>
+                    <p>
+                        <strong>MOTO LEGEND</strong> — bu shunchaki mototsikl do'koni emas, balki haqiqiy tezlik ixlosmandlari klubi. Loyiha asoschisi <strong>NUMONOV MIRODIL</strong> tomonidan yaratilgan ushbu platforma jahonning eng nufuzli 12 ta mototsikl brendini birlashtiradi.
+                    </p>
+                    <p>
+                        Har bir mototsikl rasmiy kafolat, to'liq bojxona rasmiylashtiruvi va VIP servis paketi bilan taqdim etiladi.
+                    </p>
+                    <div class="about-features">
+                        <div><i class="fa-solid fa-check-circle"></i> 100% Original va Rasmiy</div>
+                        <div><i class="fa-solid fa-check-circle"></i> Individual Buyurtma</div>
+                        <div><i class="fa-solid fa-check-circle"></i> Lizing va Bo'lib to'lash</div>
+                        <div><i class="fa-solid fa-check-circle"></i> Yetkazib berish xizmati</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS & FAQ -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-tag">ISHONCH VA TAJRIBA</span>
+                <h2>MIJOZLAR <span>FIKRLARI</span></h2>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card glass">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Ducati Panigale V4 R xarid qildim. Xizmat ko'rsatish darajasi Yevropa avtosalonlaridan qolishmaydi. Numonov Mirodil jamoasiga katta rahmat!"</p>
+                    <div class="reviewer">
+                        <strong>Sardor Rahimov</strong>
+                        <span>Toshkent | Ducati egasi</span>
+                    </div>
+                </div>
+                <div class="review-card glass">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"BMW S1000RR va to'liq Dainese ekiprovkasini shu yerdan oldim. Test drive orqali tanlash juda qulay ekan."</p>
+                    <div class="reviewer">
+                        <strong>Jamshid Karimov</strong>
+                        <span>Samarqand | BMW Motorrad egasi</span>
+                    </div>
+                </div>
+                <div class="review-card glass">
+                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                    <p>"Kawasaki Ninja H2R ni buyurtma asosida eng qisqa muddatda olib kelib berishdi. Haqiqiy professionallar!"</p>
+                    <div class="reviewer">
+                        <strong>Alisher Tursunov</strong>
+                        <span>Buxoro | Kawasaki egasi</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ -->
+            <div class="faq-wrapper">
+                <h3 class="faq-title">KO‘P SO‘RALADIGAN <span>SAVOLLAR (FAQ)</span></h3>
+                <div class="faq-item glass">
+                    <div class="faq-question">Mototsikllarga necha yil kafolat beriladi? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Barcha yangi mototsikllarga rasmiy ishlab chiqaruvchi tomonidan 2 yildan 3 yilgacha yoki 30,000 km masofaga kafolat beriladi.</div>
+                </div>
+                <div class="faq-item glass">
+                    <div class="faq-question">Viloyatlarga yetkazib berish xizmati bormi? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">Ha, O'zbekistonning barcha viloyatlariga maxsus yopiq avtotashuvchilar (evakuator) orqali xavfsiz yetkazib beramiz.</div>
+                </div>
+                <div class="faq-item glass">
+                    <div class="faq-question">Test Drive uchun nimalar talab qilinadi? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer">"A" toifadagi haydovchilik guvohnomasi, shaxsni tasdiqlovchi hujjat va himoya shlemi (salonimiz tomonidan ham taqdim etiladi).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS & ARTICLES -->
+    <section class="section dark-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-tag">MOTO OLAMI</span>
+                <h2>YANGILIKLAR VA <span>MAQOLALAR</span></h2>
+            </div>
+            <div class="news-grid">
+                <article class="news-card glass">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=800&q=80" alt="MotoGP News">
+                    <div class="news-body">
+                        <span class="news-date">12 Dekabr, 2026</span>
+                        <h4>2026-yilning eng tezkor Superbike modellari reytingi</h4>
+                        <p>Aerodinamik qanotlar va 220 ot kuchidan yuqori dvigatellar davri haqida batafsil tahlil.</p>
+                    </div>
+                </article>
+                <article class="news-card glass">
+                    <img src="https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80" alt="Electric Moto">
+                    <div class="news-body">
+                        <span class="news-date">05 Dekabr, 2026</span>
+                        <h4>Elektr mototsikllar kelajagi: LiveWire va Zero SR/F</h4>
+                        <p>0 dan 100 km/soatgacha 2.8 soniyada chiqadigan yangi avlod elektro-bayklari sinovi.</p>
+                    </div>
+                </article>
+                <article class="news-card glass">
+                    <img src="https://images.unsplash.com/photo-1558980394-4c7c9299fe96?auto=format&fit=crop&w=800&q=80" alt="Moto Safety">
+                    <div class="news-body">
+                        <span class="news-date">28 Noyabr, 2026</span>
+                        <h4>Kuz va qish mavsumida mototsiklni saqlash qoidalari</h4>
+                        <p>Akkumulyator, shinalar va dvigatelni mavsumiy konservatsiya qilish bo'yicha mutaxassis maslahati.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT & FOOTER -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#home" class="logo">
+                        <i class="fa-solid fa-motorcycle"></i> MOTO <span>LEGEND</span>
+                    </a>
+                    <p class="footer-about">
+                        Dunyodagi eng nufuzli mototsikllar va premium ekiprovkalar markazi. Tezlik va hashamatning mukammal uyg'unligi.
+                    </p>
+                    <div class="social-links">
+                        <a href="https://t.me" target="_blank" title="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Bo‘limlar</h4>
+                    <ul>
+                        <li><a href="#home">Bosh sahifa</a></li>
+                        <li><a href="#catalog">Mototsikllar katalogi</a></li>
+                        <li><a href="#premium-section">Premium Collection</a></li>
+                        <li><a href="#accessories">Aksessuarlar do'koni</a></li>
+                        <li><a href="#test-drive">Test Drive</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Ma'lumotlar</h4>
+                    <ul>
+                        <li><a href="#about">Biz haqimizda</a></li>
+                        <li><a href="#" onclick="showNotification('Maxfiylik siyosati sahifasi ochildi')">Maxfiylik siyosati</a></li>
+                        <li><a href="#" onclick="showNotification('Foydalanish shartlari sahifasi ochildi')">Foydalanish shartlari</a></li>
+                        <li><a href="#test-drive">Texnik xizmat</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Aloqa ma'lumotlari</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-solid fa-location-dot"></i> Toshkent sh., Amir Temur shoh ko'chasi, 108</li>
+                        <li><i class="fa-solid fa-phone"></i> +998 (90) 777-00-77</li>
+                        <li><i class="fa-solid fa-envelope"></i> info@motolegend.uz</li>
+                        <li><i class="fa-solid fa-clock"></i> Har kuni: 09:00 — 21:00</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 MOTO LEGEND — Barcha huquqlar himoyalangan. | Yaratuvchi: <strong>NUMONOV MIRODIL</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- 1. MOTORCYCLE DETAIL & 360 VIEW MODAL -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content glass large-modal">
+            <span class="close-modal" onclick="closeModal('detailModal')">×</span>
+            <div id="detailModalBody"></div>
+        </div>
+    </div>
+
+    <!-- 2. COMPARE MODAL -->
+    <div id="compareModal" class="modal">
+        <div class="modal-content glass large-modal">
+            <span class="close-modal" onclick="closeModal('compareModal')">×</span>
+            <h2><i class="fa-solid fa-scale-balanced"></i> MOTOTSIKLLARNI <span>SOLISHTIRISH</span></h2>
+            <p class="modal-sub">Maksimal 3 tagacha mototsiklni texnik xususiyatlari bo'yicha solishtiring</p>
+            <div id="compareModalBody"></div>
+        </div>
+    </div>
+
+    <!-- 3. CART & CHECKOUT MODAL -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal" onclick="closeModal('cartModal')">×</span>
+            <h2><i class="fa-solid fa-cart-shopping"></i> SIZNING <span>SAVATCHANGIZ</span></h2>
+            <div id="cartItemsContainer"></div>
+            <div class="cart-footer" id="cartFooter">
+                <div class="cart-total">
+                    <span>Umumiy summa:</span>
+                    <strong id="cartTotalPrice">$0</strong>
+                </div>
+                <button class="btn btn-primary w-100" onclick="toggleOrderForm()">Buyurtma rasmiylashtirish</button>
+            </div>
+
+            <!-- ORDER FORM -->
+            <form id="orderForm" class="order-form hidden">
+                <h3>Yetkazib berish ma'lumotlari</h3>
+                <div class="form-group">
+                    <input type="text" id="orderName" required placeholder="To'liq ismingiz">
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="orderPhone" required placeholder="Telefon raqamingiz (+998...)">
+                </div>
+                <div class="form-group">
+                    <textarea id="orderAddress" required placeholder="Yetkazib berish manzili (Shahar, tuman, ko'cha, uy)"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Buyurtmani tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. AUTH MODAL (LOGIN / REGISTER) -->
+    <div id="authModal" class="modal">
+        <div class="modal-content glass small-modal">
+            <span class="close-modal" onclick="closeModal('authModal')">×</span>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login', this)">Kirish</button>
+                <button class="auth-tab" onclick="switchAuthTab('register', this)">Ro‘yxatdan o‘tish</button>
+            </div>
+            <form id="authForm">
+                <div class="form-group hidden" id="regNameGroup">
+                    <input type="text" id="authName" placeholder="Ismingiz">
+                </div>
+                <div class="form-group">
+                    <input type="email" id="authEmail" required placeholder="Elektron pochta (Email)">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="authPassword" required placeholder="Parol">
+                </div>
+                <button type="submit" class="btn btn-primary w-100" id="authSubmitBtn">Tizimga kirish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
